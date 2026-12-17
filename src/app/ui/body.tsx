@@ -211,13 +211,13 @@ export const ProjectsAndHackathonsBody = () => {
             <Tr>
               <HyperlinkedTableCell
                 color={DEFAULT_LINK_COLOR}
-                text="Where is the Train?"
-                url="https://github.com/briansukhnandan/where-is-the-train"
+                text="transitdaemon"
+                url="https://github.com/briansukhnandan/transitdaemon"
               />
               <Td>
-                A train tracker for the NYC Subway which parses the MTA&apos;s realtime GTFS feeds in a digestable format.
+                A realtime tracker for various transit systems across the US.
                 <br />
-                <a href="https://where-is-the-train.vercel.app/" style={{ color: "#00ffd1" }}>
+                <a href="https://transitdaemon.com/" style={{ color: "#00ffd1" }}>
                   Click here to see it live!
                 </a>
               </Td>
