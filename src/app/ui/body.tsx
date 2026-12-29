@@ -10,7 +10,6 @@ import {
   ListItem,
   Table,
   TableCaption,
-  TableContainer,
   Tbody,
   Td,
   Text,
@@ -169,190 +168,144 @@ export const AboutMeBody = ({ carouselImages }: { carouselImages: string[] }) =>
   )
 }
 
-const HyperlinkedTableCell = ({
-  text,
-  url,
-  color,
-}: {
-  text: string,
-  url: string,
-  color: string,
-}) => {
-  return (
-    <Td style={{ color }}>
-      <a href={url}>{ text }</a>
-    </Td>
-  )
-}
+const PROJECT_LINK_COLOR = "#00ffd1";
 
-export const ProjectsAndHackathonsBody = () => {
-  const DEFAULT_LINK_COLOR = "#00ffd1";
-  return (
-    <Box paddingTop={2}>
-      <Box
-        textAlign={"center"}
-        color={DEFAULT_LINK_COLOR}
-        fontSize={"x-small"}
-        paddingBottom={4}
-      >
-        * text in this color can be clicked!
-      </Box>
-      <TableContainer width="80%" sx={{ margin: "auto" }}>
-        <Table variant="simple" size="sm">
-          <TableCaption>Projects</TableCaption>
-          <Thead>
-            <Tr>
-              <Th>Name</Th>
-              <Th>Summary</Th>
-              <Th>Technologies</Th>
-            </Tr>
-          </Thead>
-          <Tbody>
-            <Tr>
-              <HyperlinkedTableCell
-                color={DEFAULT_LINK_COLOR}
-                text="transitdaemon"
-                url="https://github.com/briansukhnandan/transitdaemon"
-              />
-              <Td>
-                A realtime tracker for various transit systems across the US.
+type ProjectEntry = {
+  name: string;
+  url?: string;
+  summary: string;
+  liveUrl?: string;
+  technologies: string;
+};
+
+const projects: ProjectEntry[] = [
+  {
+    name: "transitdaemon",
+    url: "https://github.com/briansukhnandan/transitdaemon",
+    summary: "A realtime tracker for various transit systems across the US.",
+    liveUrl: "https://transitdaemon.com/",
+    technologies: "React, Next, Vercel",
+  },
+  {
+    name: "Free Scriptures",
+    url: "https://github.com/briansukhnandan/free-scriptures",
+    summary: "An open-source web app for reviewing popular religious scriptures.",
+    liveUrl: "https://free-scriptures.vercel.app/",
+    technologies: "React, Next, Vercel",
+  },
+  {
+    name: "Chip-8 Emulator",
+    url: "https://github.com/briansukhnandan/chip8",
+    summary: "A Chip-8 emulator written in Python. Features ~95% opcode accuracy and contains both unit tests as well as a testing ROM you can use to verify functionality.",
+    technologies: "Python",
+  },
+  {
+    name: "MCC Linux Mod Manager",
+    url: "https://github.com/briansukhnandan/MCC-Linux-ModManager",
+    summary: "A Mod Manager for Halo: The Master Chief Collection written in pure Bash. Features support for Halo Reach, CE, 2, and 3.",
+    technologies: "Bash",
+  },
+];
+
+const hackathons: ProjectEntry[] = [
+  {
+    name: "MakerHack@NYU 2019: Dumbo Renovation",
+    summary: "This MakerHack was focused upon renovating the beloved neighborhood Dumbo in Brooklyn without hindering any small businesses. We created a map of Dumbo which used LED strips (controlled by the Arduino) to represent open businesses to ensure that construction wouldn't hinder them.",
+    technologies: "Arduino, C++",
+  },
+  {
+    name: "Tech-Festival@QC 2019: Health & Technology",
+    summary: "This Tech Festival was focused upon improving Healthcare Technology by creating tools that one may use in the industry. Worked in a team of 2 to design a GUI to display symptoms that may occur at a randomly selected body part. Makes use of Tkinter and the Priaid API.",
+    technologies: "Python",
+  },
+  {
+    name: "CUNY-Hackathon@Baruch 2019: Environmental & Social Impact",
+    summary: "This CUNY Hackathon we decided to build a standard HTML page named Plan-It Eco which allows users to create events surrounding environmental cleanup or de-trashing. The events are then posted on the homepage of the website, similar to a messaging board like Reddit.",
+    technologies: "HTML/CSS/JavaScript",
+  },
+  {
+    name: "Global-Game-Jam@Microsoft 2020: Repair & Sustainability",
+    summary: 'This Global Game Jam was focused around the theme of Repair and sustainability. Worked in a team of 3 to design a 2D Top-Down RPG named "Shuttle Trouble" based around the idea of repairing a space ship. Features a handful of scripts written in C# to enhance gameplay such as a combat system, bosses/enemies, etc.',
+    technologies: "Unity2D, C#",
+  },
+];
+
+const ProjectTable = ({ title, entries }: { title: string; entries: ProjectEntry[] }) => (
+  <Table
+    role="table"
+    variant="simple"
+    size="sm"
+    overflowWrap="anywhere"
+    sx={{
+      tableLayout: "fixed",
+      "&, & tbody, & tbody tr": { display: { base: "block", md: "revert" } },
+      "& thead": {
+        position: { base: "absolute", md: "static" },
+        clipPath: { base: "inset(50%)", md: "none" },
+        width: { base: "1px", md: "auto" },
+        height: { base: "1px", md: "auto" },
+        overflow: { base: "hidden", md: "visible" },
+      },
+      "& tbody :is(th, td)": {
+        display: { base: "block", md: "table-cell" },
+        verticalAlign: "top",
+        whiteSpace: "normal",
+      },
+      "& tbody :is(th, td):not(:last-child)": {
+        borderBottomWidth: { base: 0, md: "1px" },
+      },
+    }}
+  >
+    <TableCaption placement="top" display={{ base: "block", md: "table-caption" }} fontSize="md">
+      {title}
+    </TableCaption>
+    <Thead role="rowgroup">
+      <Tr role="row">
+        <Th role="columnheader" scope="col" width="25%">Name</Th>
+        <Th role="columnheader" scope="col" width="50%">Summary</Th>
+        <Th role="columnheader" scope="col" width="25%">Technologies</Th>
+      </Tr>
+    </Thead>
+    <Tbody role="rowgroup">
+      {entries.map(({ name, url, summary, liveUrl, technologies }) => (
+        <Tr key={name} role="row">
+          <Td as="th" role="rowheader" scope="row" fontWeight="semibold">
+            {url ? <a href={url} style={{ color: PROJECT_LINK_COLOR }}>{name}</a> : name}
+          </Td>
+          <Td role="cell">
+            {summary}
+            {liveUrl && (
+              <>
                 <br />
-                <a href="https://transitdaemon.com/" style={{ color: "#00ffd1" }}>
+                <a href={liveUrl} style={{ color: PROJECT_LINK_COLOR }}>
                   Click here to see it live!
                 </a>
-              </Td>
-              <Td>React</Td>
-            </Tr>
-            <Tr>
-              <HyperlinkedTableCell
-                color={DEFAULT_LINK_COLOR}
-                text="Solar System Simulator"
-                url="https://github.com/briansukhnandan/solar-system-simulator"
-              />
-              <Td>
-                A Solar System simulator written in React + Three Fiber. Allows for interactivity with Orbit Controls! See the README for more details.
-                <br />
-                <a href="https://solar-system-sim.vercel.app/" style={{ color: "#00ffd1" }}>
-                  Click here to see it live!
-                </a>
-              </Td>
-              <Td>React, Three Fiber</Td>
-            </Tr>
-            <Tr>
-              <HyperlinkedTableCell
-                color={DEFAULT_LINK_COLOR}
-                text="Chip-8 Emulator"
-                url="https://github.com/briansukhnandan/chip8"
-              />
-              <Td>
-                A Chip-8 emulator written in Python.Features ~95% opcode accuracy
-                and contains both unit tests as well as a testing ROM you can use to 
-                verify functionality.
-              </Td>
-              <Td>Python</Td>
-            </Tr>
-            <Tr>
-              <HyperlinkedTableCell
-                color={DEFAULT_LINK_COLOR}
-                text="MCC Linux Mod Manager"
-                url="https://github.com/briansukhnandan/MCC-Linux-ModManager"
-              />
-              <Td>
-                A Mod Manager for Halo: The Master Chief Collection written in
-                pure Bash. Features support for Halo Reach, CE, 2, and 3.
-              </Td>
-              <Td>Bash</Td>
-            </Tr>
-            <Tr>
-              <HyperlinkedTableCell
-                color={DEFAULT_LINK_COLOR}
-                text="FastGE"
-                url="https://github.com/briansukhnandan/fastge"
-              />
-              <Td>
-                A React App meant to display prices from the Grand Exchange in 
-                OldSchool RuneScape. Pulls prices once a day based on a cron schedule 
-                and stores results in Google Firebase for retrieval later.
-              </Td>
-              <Td>React, Google Firebase, Bash</Td>
-            </Tr>
-            <Tr>
-              <HyperlinkedTableCell
-                color={DEFAULT_LINK_COLOR}
-                text="delta2A03 (w.i.p)"
-                url="https://github.com/briansukhnandan/delta2a03"
-              />
-              <Td>
-                A clone of the 6502 CPU with slightly less functionality 
-                written in Rust.
-              </Td>
-              <Td>Rust</Td>
-            </Tr>
-          </Tbody>
-        </Table>
-      </TableContainer>
-      <Box paddingTop={9}>
-        <TableContainer width="80%" sx={{ margin: "auto" }}>
-          <Table variant="simple" size="sm">
-            <TableCaption>Hackathons</TableCaption>
-            <Thead>
-              <Tr>
-                <Th>Name</Th>
-                <Th>Summary</Th>
-                <Th>Technologies</Th>
-              </Tr>
-            </Thead>
-            <Tbody>
-              <Tr>
-                <Td>MakerHack@NYU 2019: Dumbo Renovation</Td>
-                <Td>
-                  This MakerHack was focused upon renovating the beloved 
-                  neighborhood Dumbo in Brooklyn without hindering any small 
-                  businesses. We created a map of Dumbo which used LED strips 
-                  (controlled by the Arduino) to represent open businesses 
-                  to ensure that construction wouldn&apos;t hinder them.
-                </Td>
-                <Td>Arduino, C++</Td>
-              </Tr>
-              <Tr>
-                <Td>Tech-Festival@QC 2019: Health & Technology</Td>
-                <Td>
-                  This Tech Festival was focused upon improving Healthcare
-                  Technology by creating tools that one may use in the industry.
-                  Worked in a team of 2 to design a GUI to display symptoms that
-                  may occur at a randomly selected body part. Makes use of Tkinter
-                  and the Priaid API.
-                </Td>
-                <Td>Python</Td>
-              </Tr>
-              <Tr>
-                <Td>CUNY-Hackathon@Baruch 2019: Environmental & Social Impact</Td>
-                <Td>
-                  This CUNY Hackathon we decided to build a standard HTML page named
-                  Plan-It Eco which allows users to create events surrounding
-                  environmental cleanup or de-trashing. The events are then posted
-                  on the homepage of the website, similar to a messaging board like Reddit.
-                </Td>
-                <Td>HTML/CSS/JavaScript</Td>
-              </Tr>
-              <Tr>
-                <Td>Global-Game-Jam@Microsoft 2020: Repair & Sustainability</Td>
-                <Td>
-                  This Global Game Jam was focused around the theme of Repair 
-                  and sustainability. Worked in a team of 3 to design a 2D Top-Down RPG 
-                  named &quot;Shuttle Trouble&quot; based around the idea of repairing a space ship. 
-                  Features a handful of scripts written in C# to enhance gameplay such 
-                  as a combat system, bosses/enemies, etc.
-                </Td>
-                <Td>Unity2D, C#</Td>
-              </Tr>
-            </Tbody>
-          </Table>
-        </TableContainer>
-      </Box>
+              </>
+            )}
+          </Td>
+          <Td role="cell">
+            <Text as="span" aria-hidden="true" display={{ base: "inline", md: "none" }} fontWeight="semibold" marginEnd={2}>
+              Technologies
+            </Text>
+            {technologies}
+          </Td>
+        </Tr>
+      ))}
+    </Tbody>
+  </Table>
+);
+
+export const ProjectsAndHackathonsBody = () => (
+  <Box paddingTop={2} width={{ base: "100%", md: "80%" }} paddingX={{ base: 4, md: 0 }} marginX="auto">
+    <Box textAlign="center" color={PROJECT_LINK_COLOR} fontSize="x-small">
+      * text in this color can be clicked!
     </Box>
-  );
-}
+    <ProjectTable title="Projects" entries={projects} />
+    <Box paddingTop={9}>
+      <ProjectTable title="Hackathons" entries={hackathons} />
+    </Box>
+  </Box>
+);
 
 const ContactInfoAndLinks = () => {
   const iconMap = {
